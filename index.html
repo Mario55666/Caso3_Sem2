@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semiótica de la Imagen — Caso 3: Dove, Mutabilidad del Signo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F8F5F0;
+            --bg-alt: #EFEAE3;
+            --fg: #1C1917;
+            --fg-sec: #57534E;
+            --muted: #A8A29E;
+            --accent: #B45309;
+            --accent-h: #92400E;
+            --accent-l: #FEF3C7;
+            --accent-glow: rgba(180,83,9,0.12);
+            --success: #065F46;
+            --success-l: #D1FAE5;
+            --error: #991B1B;
+            --error-l: #FEE2E2;
+            --card: #FFFFFF;
+            --border: #D6D3D1;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.08);
+            --r: 12px;
+            --r-sm: 8px;
+            --font-d: 'Playfair Display', Georgia, serif;
+            --font-u: 'DM Sans', system-ui, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-u);
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.65;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondos decorativos */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(80px);
+        }
+        .bg-orb--1 {
+            top: -12%; right: -8%;
+            width: 550px; height: 550px;
+            background: var(--accent-glow);
+            animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+        .bg-orb--2 {
+            bottom: -10%; left: -6%;
+            width: 450px; height: 450px;
+            background: rgba(6,95,70,0.06);
+            animation: orbFloat 22s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -20px) scale(1.08); }
+        }
+
+        /* Tipografía */
+        h1, h2, h3 { font-family: var(--font-d); font-weight: 700; line-height: 1.2; }
+        h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+        h2 { font-size: clamp(1.3rem, 3vw, 1.9rem); margin-bottom: 1rem; }
+        h3 { font-size: clamp(1.05rem, 2vw, 1.35rem); }
+        p { color: var(--fg-sec); margin-bottom: 0.75rem; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        section { padding: 2.5rem 0; }
+
+        /* Reveal animación */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === Hero del caso === */
+        .hero-caso {
+            padding: 3.5rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-caso::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--fg);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            letter-spacing: 0.04em;
+            margin-bottom: 1.25rem;
+        }
+        .hero-tag svg { flex-shrink: 0; }
+        .hero-caso h1 {
+            color: var(--fg);
+            margin-bottom: 0.5rem;
+        }
+        .hero-subtema {
+            display: inline-block;
+            font-family: var(--font-u);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-l);
+            padding: 0.35rem 0.9rem;
+            border-radius: 100px;
+            margin-bottom: 1.25rem;
+        }
+        .hero-caso > .container > p {
+            font-size: 1rem;
+            max-width: 720px;
+            line-height: 1.7;
+        }
+
+        /* Línea decorativa del hero */
+        .hero-line {
+            width: 48px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 100px;
+            margin: 1.5rem 0 0;
+        }
+
+        /* === Cabecera sticky === */
+        .site-header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(255,255,255,0.92);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.45rem 1rem;
+            border-radius: 100px;
+            letter-spacing: 0.01em;
+        }
+        .badge svg { flex-shrink: 0; }
+
+        .btn-print {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--fg);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.1rem;
+            border-radius: var(--r-sm);
+            font-family: var(--font-u);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-print:hover { background: var(--fg-sec); transform: translateY(-1px); }
+        .btn-print:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .btn-print svg { flex-shrink: 0; }
+
+        /* Objetivo */
+        .objetivo-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--r);
+            padding: 1.5rem 1.75rem;
+            box-shadow: var(--shadow);
+        }
+        .objetivo-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline { position: relative; padding-left: 2.5rem; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--border);
+        }
+        .tl-item { position: relative; margin-bottom: 1.5rem; }
+        .tl-item:last-child { margin-bottom: 0; }
+
+        .tl-dot {
+            position: absolute;
+            left: -2.5rem;
+            top: 4px;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 2.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s, background 0.3s;
+            z-index: 2;
+        }
+        .tl-dot::after {
+            content: '';
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--muted);
+            transition: background 0.3s;
+        }
+        .tl-item.active .tl-dot { border-color: var(--accent); }
+        .tl-item.active .tl-dot::after { background: var(--accent); }
+
+        .tl-toggle {
+            width: 100%;
+            text-align: left;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            font-family: var(--font-u);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: box-shadow 0.25s, border-color 0.25s;
+        }
+        .tl-toggle:hover { box-shadow: var(--shadow-lg); border-color: var(--accent); }
+        .tl-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .tl-year {
+            font-family: var(--font-d);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            min-width: 60px;
+        }
+        .tl-label { font-weight: 600; color: var(--fg); font-size: 0.95rem; flex: 1; }
+        .tl-chevron {
+            width: 20px; height: 20px;
+            color: var(--muted);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .tl-item.active .tl-chevron { transform: rotate(180deg); }
+
+        .tl-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(.22,1,.36,1), padding 0.35s;
+            padding: 0 1.25rem;
+        }
+        .tl-item.active .tl-content {
+            max-height: 300px;
+            padding: 1rem 1.25rem 0.5rem;
+        }
+        .tl-content p { margin-bottom: 0.35rem; }
+        .tl-content strong { color: var(--fg); }
+
+        /* Comparación dual */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .comp-grid { grid-template-columns: 1fr; }
+        }
+
+        .comp-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.3s;
+        }
+        .comp-panel:hover { box-shadow: var(--shadow-lg); }
+
+        .comp-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.7rem 1.25rem;
+        }
+        .comp-label--den { background: var(--accent-l); color: var(--accent-h); }
+        .comp-label--con { background: #ECFDF5; color: var(--success); }
+
+        .comp-img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: var(--bg-alt);
+            overflow: visible;
+        }
+        .comp-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Hotspots */
+        .hotspot {
+            position: absolute;
+            z-index: 20;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s;
+        }
+        .hotspot:hover { transform: translate(-50%, -50%) scale(1.2); }
+        .hotspot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 50%; }
+        .hotspot svg { width: 100%; height: 100%; }
+        .hotspot-ring {
+            animation: hotspotPulse 2.5s ease-in-out infinite;
+            transform-origin: center;
+        }
+        @keyframes hotspotPulse {
+            0%, 100% { r: 11; opacity: 0.4; }
+            50% { r: 14; opacity: 0.15; }
+        }
+
+        /* Tooltip global */
+        #g-tip {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            max-width: 280px;
+            min-width: 180px;
+            background: var(--fg);
+            color: #fff;
+            padding: 0.85rem 1rem;
+            border-radius: var(--r-sm);
+            font-size: 0.82rem;
+            line-height: 1.5;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            pointer-events: none;
+        }
+        #g-tip::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-top: 7px solid var(--fg);
+        }
+        #g-tip.tip-below::after {
+            top: -6px;
+            bottom: auto;
+            border-top: none;
+            border-bottom: 7px solid var(--fg);
+        }
+        .tip-concept {
+            display: block;
+            font-weight: 700;
+            color: var(--accent-l);
+            margin-bottom: 0.3rem;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .tip-text { color: rgba(255,255,255,0.9); }
+
+        /* Tabla Peirce */
+        .peirce-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--card);
+            border-radius: var(--r);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .peirce-table thead { background: var(--fg); color: #fff; }
+        .peirce-table th {
+            padding: 0.85rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-align: left;
+        }
+        .peirce-table td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--fg-sec);
+            vertical-align: top;
+        }
+        .peirce-table tr:last-child td { border-bottom: none; }
+        .peirce-table tbody tr:hover { background: var(--accent-l); }
+        .peirce-table td strong { color: var(--fg); }
+
+        /* Pregunta crítica */
+        .critico-box {
+            background: linear-gradient(135deg, var(--accent) 0%, #D97706 100%);
+            color: #fff;
+            border-radius: var(--r);
+            padding: 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .critico-box::before {
+            content: '\201C';
+            position: absolute;
+            top: -20px;
+            left: 16px;
+            font-size: 8rem;
+            font-family: var(--font-d);
+            color: rgba(255,255,255,0.12);
+            line-height: 1;
+            pointer-events: none;
+        }
+        .critico-box p { color: rgba(255,255,255,0.92); font-size: 1.05rem; font-style: italic; position: relative; z-index: 1; }
+        .critico-box .critico-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Quiz */
+        .quiz-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-l);
+            color: var(--accent-h);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 1.25rem;
+        }
+        .quiz-q {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow);
+            transition: border-color 0.3s;
+        }
+        .quiz-q.answered-correct { border-color: var(--success); }
+        .quiz-q.answered-wrong { border-color: var(--error); }
+
+        .quiz-q-num {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+        .quiz-q-text {
+            font-weight: 600;
+            color: var(--fg);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+        .quiz-opt {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--r-sm);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            font-size: 0.9rem;
+            color: var(--fg-sec);
+        }
+        .quiz-opt:hover:not(.disabled) { border-color: var(--accent); background: var(--accent-l); }
+        .quiz-opt.selected { border-color: var(--accent); background: var(--accent-l); font-weight: 600; color: var(--fg); }
+        .quiz-opt.correct { border-color: var(--success); background: var(--success-l); color: var(--success); font-weight: 600; }
+        .quiz-opt.wrong { border-color: var(--error); background: var(--error-l); color: var(--error); font-weight: 600; }
+        .quiz-opt.disabled { cursor: default; opacity: 0.7; }
+        .quiz-opt.disabled.correct { opacity: 1; }
+
+        .quiz-opt input[type="radio"] {
+            appearance: none;
+            width: 18px; height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: border-color 0.2s, background 0.2s;
+            position: relative;
+        }
+        .quiz-opt.selected input[type="radio"] { border-color: var(--accent); }
+        .quiz-opt.selected input[type="radio"]::after {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .quiz-opt.correct input[type="radio"] { border-color: var(--success); }
+        .quiz-opt.correct input[type="radio"]::after { background: var(--success); }
+        .quiz-opt.wrong input[type="radio"] { border-color: var(--error); }
+        .quiz-opt.wrong input[type="radio"]::after { background: var(--error); }
+
+        .quiz-feedback {
+            display: none;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--r-sm);
+            font-size: 0.84rem;
+            line-height: 1.5;
+            animation: feedbackIn 0.35s ease-out;
+        }
+        .quiz-feedback.show { display: flex; }
+        .quiz-feedback svg { flex-shrink: 0; margin-top: 1px; }
+        .quiz-feedback--ok { background: var(--success-l); color: var(--success); }
+        .quiz-feedback--no { background: var(--error-l); color: var(--error); }
+
+        @keyframes feedbackIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Formulario */
+        .form-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--fg);
+            margin-bottom: 0.4rem;
+        }
+        .form-label .req {
+            display: inline-block;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--error);
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--r-sm);
+            font-family: var(--font-u);
+            font-size: 0.9rem;
+            color: var(--fg);
+            background: var(--bg);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .form-input.invalid, .form-textarea.invalid { border-color: var(--error); }
+        .form-input.valid, .form-textarea.valid { border-color: var(--success); }
+        .form-textarea { resize: vertical; min-height: 120px; }
+
+        .form-msg {
+            font-size: 0.78rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        .form-msg.show { display: block; }
+        .form-msg--err { color: var(--error); }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.75rem;
+            border-radius: var(--r-sm);
+            font-family: var(--font-u);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s, opacity 0.2s;
+        }
+        .btn-submit:hover:not(:disabled) { background: var(--accent-h); transform: translateY(-1px); }
+        .btn-submit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .btn-submit:disabled { opacity: 0.65; cursor: default; }
+        .btn-submit.sent { background: var(--success); }
+
+        .form-confirm {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            background: var(--success-l);
+            color: var(--success);
+            border-radius: var(--r-sm);
+            font-size: 0.85rem;
+            animation: feedbackIn 0.4s ease-out;
+        }
+        .form-confirm.show { display: block; }
+
+        /* Gráfico */
+        .chart-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        .chart-row { margin-bottom: 1.5rem; }
+        .chart-row:last-child { margin-bottom: 0; }
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+        .chart-label-text { font-weight: 600; font-size: 0.9rem; color: var(--fg); }
+        .chart-label-pct { font-weight: 800; font-size: 0.85rem; color: var(--accent); }
+        .chart-bar-bg {
+            width: 100%;
+            height: 28px;
+            background: var(--bg-alt);
+            border-radius: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+        .chart-bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            width: 0;
+            transition: width 1.2s cubic-bezier(.22,1,.36,1);
+            position: relative;
+        }
+        .chart-bar-fill--prod { background: linear-gradient(90deg, #D6D3D1, #A8A29E); }
+        .chart-bar-fill--simb { background: linear-gradient(90deg, var(--accent), #D97706); }
+        .chart-animated .chart-bar-fill--prod { width: 18%; }
+        .chart-animated .chart-bar-fill--simb { width: 82%; }
+
+        .chart-note {
+            margin-top: 1.25rem;
+            padding: 0.85rem 1rem;
+            background: var(--accent-l);
+            border-radius: var(--r-sm);
+            font-size: 0.82rem;
+            color: var(--accent-h);
+        }
+
+        /* Separador de sección */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        .section-title h2 { margin-bottom: 0; white-space: nowrap; }
+
+        /* Footer */
+        .site-footer {
+            background: var(--fg);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.82rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 0 1rem; }
+            section { padding: 1.75rem 0; }
+            .hero-caso { padding: 2rem 0 1.5rem; }
+            .comp-label { font-size: 0.7rem; padding: 0.5rem 0.85rem; }
+            .form-card, .chart-card { padding: 1.25rem; }
+            .quiz-q { padding: 1.15rem; }
+            .critico-box { padding: 1.5rem; }
+            .peirce-table th, .peirce-table td { padding: 0.6rem 0.7rem; font-size: 0.8rem; }
+            .header-inner { justify-content: center; }
+        }
+
+        /* Impresión */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; }
+            .bg-orb { display: none !important; }
+            .hotspot { display: none !important; }
+            #g-tip { display: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .comp-panel { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+            .quiz-q { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+            .form-card, .chart-card, .objetivo-card { box-shadow: none; border: 1px solid #ccc; }
+            .peirce-table { box-shadow: none; }
+            .critico-box { background: #eee !important; color: #000 !important; }
+            .critico-box p { color: #333 !important; }
+            .critico-box::before { display: none; }
+            .site-header { position: static; background: #fff; backdrop-filter: none; border-bottom: 2px solid #000; }
+            .badge { background: #333; }
+            .hero-tag { background: #333; }
+            .hero-subtema { border: 1px solid #999; background: none; color: #333; }
+            .hero-line { background: #333; }
+            .quiz-opt.correct { background: #e8f5e9; }
+            .quiz-opt.wrong { background: #fce4ec; }
+            .quiz-feedback.show { display: flex; }
+            section { padding: 1rem 0; }
+            .hero-caso::after { display: none; }
+        }
+
+        /* Reducción movimiento */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondos decorativos -->
+    <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+
+    <!-- Tooltip global único -->
+    <div id="g-tip" role="tooltip" aria-hidden="true">
+        <strong class="tip-concept"></strong>
+        <span class="tip-text"></span>
+    </div>
+
+    <!-- Cabecera sticky -->
+    <header class="site-header no-print">
+        <div class="container header-inner">
+            <div class="badge" aria-label="Tipo de actividad">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                Actividad de Transformación - Tipo Comparativa Interactiva
+            </div>
+            <button class="btn-print" id="printBtn" aria-label="Imprimir documento en PDF">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Imprimir PDF
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO: TÍTULO DEL CASO ==================== -->
+        <section class="hero-caso" aria-labelledby="caso-titulo">
+            <div class="container reveal">
+                <div class="hero-tag">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    CASO 3 — Para 3.3
+                </div>
+                <h1 id="caso-titulo">Dove — "Campaign for Real Beauty" (2004–2025)</h1>
+                <span class="hero-subtema">Mutabilidad del signo + Tipología de Peirce</span>
+                <p>
+                    Este caso permite comprender la mutabilidad del signo a lo largo del tiempo, ya que el significado de "belleza" —que es el significado central de la marca— ha sido renegociado colectivamente durante más de dos décadas. Dove no cambió solo su producto: cambió el sistema de significación asociado a la belleza.
+                </p>
+                <div class="hero-line" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- Objetivo de aprendizaje -->
+        <section aria-labelledby="obj-titulo">
+            <div class="container reveal">
+                <div class="objetivo-card">
+                    <div class="objetivo-label">Objetivo de aprendizaje</div>
+                    <p id="obj-titulo" style="color:var(--fg); font-size:0.95rem; font-weight:500; margin-bottom:0;">
+                        Comprender cómo los sistemas de signos visuales (color, tipografía, composición e imagen) construyen significados a partir de procesos de mutabilidad cultural, desarrollando pensamiento crítico sobre la naturaleza cambiante de la realidad comunicativa.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evolución temporal -->
+        <section aria-labelledby="evo-titulo">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2 id="evo-titulo">Evolución semiótica del signo Dove</h2>
+                </div>
+                <div class="timeline reveal">
+                    <!-- 1957 -->
+                    <div class="tl-item" data-tl>
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <button class="tl-toggle" aria-expanded="false" aria-controls="tl-c-1957">
+                            <span class="tl-year">1957</span>
+                            <span class="tl-label">El jabón funcional</span>
+                            <svg class="tl-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="tl-content" id="tl-c-1957" role="region">
+                            <p><strong>Significante:</strong> pastilla blanca</p>
+                            <p><strong>Significado:</strong> jabón funcional, suavidad, higiene</p>
+                            <p>El signo opera en un nivel puramente denotativo: la pastilla de jabón remite directamente a su función de limpieza corporal.</p>
+                        </div>
+                    </div>
+                    <!-- 2004 -->
+                    <div class="tl-item" data-tl>
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <button class="tl-toggle" aria-expanded="false" aria-controls="tl-c-2004">
+                            <span class="tl-year">2004</span>
+                            <span class="tl-label">Campaign for Real Beauty</span>
+                            <svg class="tl-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="tl-content" id="tl-c-2004" role="region">
+                            <p><strong>Significante:</strong> mujeres reales, cuerpos diversos, ausencia de modelos tradicionales</p>
+                            <p><strong>Significado:</strong> belleza real, autoestima, inclusión</p>
+                            <p>Dove reconfigura su sistema de signos: el producto deja de ser el centro y el cuerpo diverso se convierte en el nuevo significante principal.</p>
+                        </div>
+                    </div>
+                    <!-- 2024 -->
+                    <div class="tl-item" data-tl>
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <button class="tl-toggle" aria-expanded="false" aria-controls="tl-c-2024">
+                            <span class="tl-year">2024</span>
+                            <span class="tl-label">Identidad digital y salud mental</span>
+                            <svg class="tl-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="tl-content" id="tl-c-2024" role="region">
+                            <p><strong>Significante:</strong> adolescentes, redes sociales, algoritmos</p>
+                            <p><strong>Significado:</strong> protección de la identidad digital, salud mental, presión social</p>
+                            <p>El signo muta nuevamente: la amenaza ya no es la industria de la moda sino los algoritmos. Dove se posiciona como agente de protección psicosocial.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Principio clave -->
+                <div class="objetivo-card reveal" style="margin-top:1.5rem; border-left-color: var(--success);">
+                    <div class="objetivo-label" style="color: var(--success);">Principio clave: Mutabilidad</div>
+                    <p style="color:var(--fg); font-size:0.92rem; margin-bottom:0;">
+                        El signo no es estático. Su significado cambia históricamente según transformaciones culturales, sociales y mediáticas. Dove no cambió solo su producto: cambió el sistema de significación asociado a la belleza.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparación dual con hotspots -->
+        <section aria-labelledby="comp-titulo">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2 id="comp-titulo">Análisis comparativo: denotación vs. connotación</h2>
+                </div>
+                <div class="comp-grid">
+                    <!-- Panel denotativo -->
+                    <article class="comp-panel reveal">
+                        <div class="comp-label comp-label--den">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            Lectura Denotativa
+                        </div>
+                        <div class="comp-img-wrap" id="den-wrap">
+                            <img src="https://z-cdn-media.chatglm.cn/files/96981964-dfaa-4211-9e76-40070383c715.png?auth_key=1874819644-c24ad9c224314811a9031194bd0f460d-0-078c6bb14cbf44499498bc951a3b7f05" alt="Campaña Dove Real Beauty: mujeres diversas con ropa interior blanca sobre fondo neutro, texto Real women Real beauty" loading="lazy">
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Denotación: texto explícito" data-concept="Denotación lingüística" data-explanation="El enunciado verbal 'Real women. Real beauty' funciona como ancla textual que delimita la lectura literal: mujeres que existen realmente, no actrices ni modelos." style="top:10%; left:48%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#B45309" stroke-width="2" fill="rgba(180,83,9,0.2)"/><circle cx="14" cy="14" r="4" fill="#B45309"/></svg>
+                            </div>
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Denotación: diversidad corporal" data-concept="Denotación visual" data-explanation="Cuerpos de diferentes tallas, tonos de piel y edades presentados sin edición aparente. Lo que se ve es literalmente lo que hay: diversidad física documentada." style="top:52%; left:28%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#B45309" stroke-width="2" fill="rgba(180,83,9,0.2)"/><circle cx="14" cy="14" r="4" fill="#B45309"/></svg>
+                            </div>
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Denotación: ropa funcional" data-concept="Denotación objetual" data-explanation="Ropa interior blanca uniforme. Denota una prenda funcional, sin marca visible ni ornamentación. El blanco funciona como color neutro documental." style="top:68%; left:60%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#B45309" stroke-width="2" fill="rgba(180,83,9,0.2)"/><circle cx="14" cy="14" r="4" fill="#B45309"/></svg>
+                            </div>
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Denotación: fondo neutro" data-concept="Denotación compositiva" data-explanation="Fondo liso sin paisaje ni contexto narrativo. Denota un espacio de estudio fotográfico, enfocando la atención en los sujetos sin distracciones." style="top:38%; left:82%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#B45309" stroke-width="2" fill="rgba(180,83,9,0.2)"/><circle cx="14" cy="14" r="4" fill="#B45309"/></svg>
+                            </div>
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Símbolo: logotipo paloma" data-concept="Símbolo (Peirce)" data-explanation="La paloma blanca es un signo convencional: no se parece literalmente al jabón ni lo señala, sino que por acuerdo cultural significa pureza, suavidad y cuidado." style="top:6%; left:85%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#B45309" stroke-width="2" fill="rgba(180,83,9,0.2)"/><circle cx="14" cy="14" r="4" fill="#B45309"/></svg>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Panel connotativo -->
+                    <article class="comp-panel reveal">
+                        <div class="comp-label comp-label--con">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0110 10c0 5.52-4.48 10-10 10S2 17.52 2 12"/><path d="M12 6v6l4 2"/></svg>
+                            Lectura Connotativa
+                        </div>
+                        <div class="comp-img-wrap" id="con-wrap">
+                            <img src="https://z-cdn-media.chatglm.cn/files/1ed1ff6e-c703-4cac-934a-a0e6b04d1496.jpg?auth_key=1874819644-d35e498d4c3c443488881fc1c0cfe9b0-0-063b56dd0278470ed820a24d80710a83" alt="Campaña Dove Self-Esteem Project: mujer joven con texto sobre los efectos del retoque fotográfico en la confianza" loading="lazy">
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Connotación: rostro vulnerable" data-concept="Connotación de vulnerabilidad" data-explanation="El rostro de la adolescente no es solo una cara: connota una identidad en formación, amenazada por la edición digital. La juventud del rostro amplifica la carga emocional del mensaje." style="top:40%; left:18%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#065F46" stroke-width="2" fill="rgba(6,95,70,0.2)"/><circle cx="14" cy="14" r="4" fill="#065F46"/></svg>
+                            </div>
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Connotación: metáfora textual" data-concept="Metáfora visual-verbal" data-explanation="'Retouching her face also crops her confidence' construye una ecuación connotativa: retoque igual a pérdida. El verbo 'crops' funciona como metáfora de amputación simbólica." style="top:28%; left:58%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#065F46" stroke-width="2" fill="rgba(6,95,70,0.2)"/><circle cx="14" cy="14" r="4" fill="#065F46"/></svg>
+                            </div>
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Índice: dato estadístico" data-concept="Índice (Peirce)" data-explanation="El dato '80% de las niñas usan apps de retoque antes de los 13' funciona como índice: señala una realidad social medible. La ausencia de fuente exacta es deliberada para maximizar impacto." style="top:50%; left:60%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#065F46" stroke-width="2" fill="rgba(6,95,70,0.2)"/><circle cx="14" cy="14" r="4" fill="#065F46"/></svg>
+                            </div>
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Ícono: ausencia de retoque" data-concept="Ícono por ausencia" data-explanation="La imagen sin retoque funciona como ícono negativo: su semejanza con una mujer real (no una versión editada) es precisamente lo que la convierte en signo icónico de autenticidad." style="top:60%; left:18%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#065F46" stroke-width="2" fill="rgba(6,95,70,0.2)"/><circle cx="14" cy="14" r="4" fill="#065F46"/></svg>
+                            </div>
+                            <div class="hotspot no-print" tabindex="0" role="button" aria-label="Símbolo: proyecto social" data-concept="Símbolo institucional" data-explanation="'Dove Self-Esteem Project' es un símbolo institucional: transforma la marca comercial en un agente de cambio social. La convención es que un proyecto nombrado equivale a compromiso ético." style="top:85%; left:55%;">
+                                <svg viewBox="0 0 28 28" fill="none"><circle class="hotspot-ring" cx="14" cy="14" r="11" stroke="#065F46" stroke-width="2" fill="rgba(6,95,70,0.2)"/><circle cx="14" cy="14" r="4" fill="#065F46"/></svg>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla Peirce -->
+        <section aria-labelledby="peirce-titulo">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2 id="peirce-titulo">Tipología de Peirce aplicada</h2>
+                </div>
+                <div class="reveal" style="overflow-x:auto;">
+                    <table class="peirce-table" role="table" aria-label="Clasificación de signos según Peirce en la campaña Dove">
+                        <thead>
+                            <tr>
+                                <th scope="col">Tipo de signo</th>
+                                <th scope="col">Elemento en Dove</th>
+                                <th scope="col">Lo que significa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ícono</strong></td>
+                                <td>Cuerpos reales de mujeres diversas</td>
+                                <td>Semejanza directa con la audiencia real</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Índice</strong></td>
+                                <td>Ausencia de modelos retocadas</td>
+                                <td>Señala una industria que normalmente las usa; la ausencia es el signo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Símbolo</strong></td>
+                                <td>La paloma blanca (logotipo)</td>
+                                <td>Convención cultural: paloma equivale a pureza, suavidad y cuidado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pregunta de análisis crítico -->
+        <section aria-labelledby="crit-titulo">
+            <div class="container reveal">
+                <div class="critico-box">
+                    <div class="critico-label">Pregunta de análisis crítico</div>
+                    <p id="crit-titulo">En 1957 Dove vendía jabón. En 2025 vende autoestima. ¿El significante cambió, el significado cambió o cambió el contrato social con la comunidad que interpreta el signo?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuestionario -->
+        <section aria-labelledby="quiz-titulo">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2 id="quiz-titulo">Evaluación de comprensión</h2>
+                </div>
+                <div class="quiz-score reveal no-print" id="quizScore" aria-live="polite">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Resultado: <span id="scoreVal">0</span> / 5
+                </div>
+
+                <!-- Pregunta 1 -->
+                <div class="quiz-q reveal" id="q1" data-quiz data-correct="b">
+                    <div class="quiz-q-num">Pregunta 1 de 5</div>
+                    <p class="quiz-q-text">¿Qué principio semiótico explica que el significado de "belleza" asociado a Dove haya cambiado de 1957 a 2025?</p>
+                    <div class="quiz-options" role="radiogroup" aria-label="Opciones pregunta 1">
+                        <label class="quiz-opt" data-val="a"><input type="radio" name="q1" value="a"><span>La arbitrariedad del signo según Saussure</span></label>
+                        <label class="quiz-opt" data-val="b"><input type="radio" name="q1" value="b"><span>La mutabilidad del signo por cambio histórico-cultural</span></label>
+                        <label class="quiz-opt" data-val="c"><input type="radio" name="q1" value="c"><span>La iconicidad pura según la clasificación de Peirce</span></label>
+                        <label class="quiz-opt" data-val="d"><input type="radio" name="q1" value="d"><span>La simetría entre significante y significado</span></label>
+                    </div>
+                    <div class="quiz-feedback" id="fb1" aria-live="polite"></div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="quiz-q reveal" id="q2" data-quiz data-correct="c">
+                    <div class="quiz-q-num">Pregunta 2 de 5</div>
+                    <p class="quiz-q-text">En la evolución de Dove de 1957 a 2004, ¿qué elementos se transformaron?</p>
+                    <div class="quiz-options" role="radiogroup" aria-label="Opciones pregunta 2">
+                        <label class="quiz-opt" data-val="a"><input type="radio" name="q2" value="a"><span>Solo el significante, pues la pastilla blanca seguía siendo la misma</span></label>
+                        <label class="quiz-opt" data-val="b"><input type="radio" name="q2" value="b"><span>Solo el significado, ya que el jabón seguía siendo jabón</span></label>
+                        <label class="quiz-opt" data-val="c"><input type="radio" name="q2" value="c"><span>Tanto el significante como el significado se transformaron simultáneamente</span></label>
+                        <label class="quiz-opt" data-val="d"><input type="radio" name="q2" value="d"><span>No cambió nada sustancial, solo el estilo de la publicidad</span></label>
+                    </div>
+                    <div class="quiz-feedback" id="fb2" aria-live="polite"></div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="quiz-q reveal" id="q3" data-quiz data-correct="b">
+                    <div class="quiz-q-num">Pregunta 3 de 5</div>
+                    <p class="quiz-q-text">¿Por qué los cuerpos reales de mujeres diversas en la campaña Dove funcionan como signos icónicos?</p>
+                    <div class="quiz-options" role="radiogroup" aria-label="Opciones pregunta 3">
+                        <label class="quiz-opt" data-val="a"><input type="radio" name="q3" value="a"><span>Porque son un acuerdo convencional establecido por la cultura</span></label>
+                        <label class="quiz-opt" data-val="b"><input type="radio" name="q3" value="b"><span>Porque tienen semejanza directa con la audiencia real que los observa</span></label>
+                        <label class="quiz-opt" data-val="c"><input type="radio" name="q3" value="c"><span>Porque señalan la ausencia de modelos profesionales en la industria</span></label>
+                        <label class="quiz-opt" data-val="d"><input type="radio" name="q3" value="d"><span>Porque representan un producto manufacturado por la marca</span></label>
+                    </div>
+                    <div class="quiz-feedback" id="fb3" aria-live="polite"></div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="quiz-q reveal" id="q4" data-quiz data-correct="c">
+                    <div class="quiz-q-num">Pregunta 4 de 5</div>
+                    <p class="quiz-q-text">¿Qué elemento de la campaña funciona como índice según la tipología de Peirce?</p>
+                    <div class="quiz-options" role="radiogroup" aria-label="Opciones pregunta 4">
+                        <label class="quiz-opt" data-val="a"><input type="radio" name="q4" value="a"><span>El logotipo de la paloma blanca</span></label>
+                        <label class="quiz-opt" data-val="b"><input type="radio" name="q4" value="b"><span>Los colores corporativos de la marca</span></label>
+                        <label class="quiz-opt" data-val="c"><input type="radio" name="q4" value="c"><span>La ausencia deliberada de modelos retocadas digitalmente</span></label>
+                        <label class="quiz-opt" data-val="d"><input type="radio" name="q4" value="d"><span>El texto publicitario con la palabra "Real"</span></label>
+                    </div>
+                    <div class="quiz-feedback" id="fb4" aria-live="polite"></div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="quiz-q reveal" id="q5" data-quiz data-correct="c">
+                    <div class="quiz-q-num">Pregunta 5 de 5</div>
+                    <p class="quiz-q-text">El logotipo de la paloma de Dove es un símbolo porque:</p>
+                    <div class="quiz-options" role="radiogroup" aria-label="Opciones pregunta 5">
+                        <label class="quiz-opt" data-val="a"><input type="radio" name="q5" value="a"><span>Se parece físicamente a una paloma real en su forma y color</span></label>
+                        <label class="quiz-opt" data-val="b"><input type="radio" name="q5" value="b"><span>Funciona como evidencia indirecta de la presencia del producto</span></label>
+                        <label class="quiz-opt" data-val="c"><input type="radio" name="q5" value="c"><span>Es una convención cultural donde paloma equivale a pureza y cuidado</span></label>
+                        <label class="quiz-opt" data-val="d"><input type="radio" name="q5" value="d"><span>No posee ningún tipo de significado asociado</span></label>
+                    </div>
+                    <div class="quiz-feedback" id="fb5" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de reflexión -->
+        <section aria-labelledby="ref-titulo">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2 id="ref-titulo">Reflexión metacognitiva</h2>
+                </div>
+                <div class="form-card reveal">
+                    <p style="margin-bottom:1.25rem; font-size:0.92rem;">
+                        Responde la pregunta de análisis crítico con tus propias palabras. Tu reflexión será enviada para revisión docente.
+                    </p>
+                    <form id="refForm" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="fname">Nombres completos <span class="req" aria-label="campo obligatorio"></span></label>
+                            <input class="form-input" type="text" id="fname" name="nombre" autocomplete="name" required aria-required="true">
+                            <div class="form-msg form-msg--err" id="fname-err">Ingresa tus nombres completos</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="femail">Correo institucional <span class="req" aria-label="campo obligatorio"></span></label>
+                            <input class="form-input" type="email" id="femail" name="correo" autocomplete="email" required aria-required="true">
+                            <div class="form-msg form-msg--err" id="femail-err">Ingresa un correo electrónico válido</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="freflex">Tu reflexión <span class="req" aria-label="campo obligatorio"></span></label>
+                            <textarea class="form-textarea" id="freflex" name="reflexion" required aria-required="true" placeholder="Desarrolla tu análisis sobre si cambió el significante, el significado o el contrato social..."></textarea>
+                            <div class="form-msg form-msg--err" id="freflex-err">Tu reflexión debe tener al menos 30 caracteres</div>
+                        </div>
+                        <button type="submit" class="btn-submit no-print" id="submitBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            Enviar reflexión
+                        </button>
+                    </form>
+                    <div class="form-confirm" id="formConfirm">
+                        Se ha abierto tu cliente de correo con la reflexión. Si no se abre automáticamente, envía tu respuesta directamente a <strong>c12139@utp.edu.pe</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gráfico de eficacia -->
+        <section aria-labelledby="chart-titulo">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2 id="chart-titulo">Eficacia comunicativa: producto vs. símbolo</h2>
+                </div>
+                <div class="chart-card reveal" id="chartCard">
+                    <p style="margin-bottom:1.5rem; font-size:0.9rem;">
+                        La siguiente comparación muestra cómo Dove desplazó su eficacia comunicativa desde los atributos físicos del producto hacia la construcción simbólica y la conexión emocional con su audiencia.
+                    </p>
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span class="chart-label-text">Atributos del producto</span>
+                            <span class="chart-label-pct" id="pctProd">0%</span>
+                        </div>
+                        <div class="chart-bar-bg" role="progressbar" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100" aria-label="Atributos del producto: 18%">
+                            <div class="chart-bar-fill chart-bar-fill--prod" id="barProd"></div>
+                        </div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-label">
+                            <span class="chart-label-text">Construcción simbólica / conexión emocional</span>
+                            <span class="chart-label-pct" id="pctSimb">0%</span>
+                        </div>
+                        <div class="chart-bar-bg" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Construcción simbólica: 82%">
+                            <div class="chart-bar-fill chart-bar-fill--simb" id="barSimb"></div>
+                        </div>
+                    </div>
+                    <div class="chart-note">
+                        <strong>Dato contextual:</strong> En 1957, la relación era inversa (aproximadamente 90% atributos del producto vs. 10% construcción simbólica). Esta inversión cuantitativa evidencia la mutabilidad del sistema de signos de la marca.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        Docente: Mg Mario Quiroz | Curso: Semiótica de la Imagen · 2026 · Semana 2
+    </footer>
+
+    <script>
+        /* ===========================================
+           SIMULADOR SEMIÓTICO DOVE — LÓGICA INTERACTIVA
+           =========================================== */
+
+        // === Referencias globales ===
+        const tip = document.getElementById('g-tip');
+        const tipConcept = tip.querySelector('.tip-concept');
+        const tipText = tip.querySelector('.tip-text');
+        let tipVisible = false;
+
+        // === Tooltip: posicionamiento dinámico con getBoundingClientRect() ===
+        function showTip(el) {
+            const rect = el.getBoundingClientRect();
+            tipConcept.textContent = el.dataset.concept || '';
+            tipText.textContent = el.dataset.explanation || '';
+            tip.style.display = 'block';
+            tip.setAttribute('aria-hidden', 'false');
+            tip.classList.remove('tip-below');
+
+            requestAnimationFrame(() => {
+                const tipRect = tip.getBoundingClientRect();
+                let left = rect.left + rect.width / 2 - tipRect.width / 2;
+                let top = rect.top - tipRect.height - 14;
+
+                // Ajuste horizontal para no salir de la pantalla
+                if (left < 8) left = 8;
+                if (left + tipRect.width > window.innerWidth - 8) {
+                    left = window.innerWidth - tipRect.width - 8;
+                }
+
+                // Si no hay espacio arriba, mostrar debajo
+                if (top < 8) {
+                    top = rect.bottom + 14;
+                    tip.classList.add('tip-below');
+                }
+
+                tip.style.left = left + 'px';
+                tip.style.top = top + 'px';
+            });
+
+            tipVisible = true;
+        }
+
+        function hideTip() {
+            tip.style.display = 'none';
+            tip.setAttribute('aria-hidden', 'true');
+            tipVisible = false;
+        }
+
+        // Asignar eventos a todos los hotspots
+        document.querySelectorAll('.hotspot').forEach(hs => {
+            hs.addEventListener('mouseenter', () => showTip(hs));
+            hs.addEventListener('focus', () => showTip(hs));
+            hs.addEventListener('mouseleave', hideTip);
+            hs.addEventListener('blur', hideTip);
+        });
+
+        // Cerrar tooltip al hacer scroll
+        window.addEventListener('scroll', () => {
+            if (tipVisible) hideTip();
+        }, { passive: true });
+
+        // === Timeline: toggle interactivo ===
+        document.querySelectorAll('[data-tl]').forEach(item => {
+            const btn = item.querySelector('.tl-toggle');
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('[data-tl]').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.tl-toggle').setAttribute('aria-expanded', 'false');
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // Abrir primer item del timeline por defecto
+        const firstTl = document.querySelector('[data-tl]');
+        if (firstTl) {
+            firstTl.classList.add('active');
+            firstTl.querySelector('.tl-toggle').setAttribute('aria-expanded', 'true');
+        }
+
+        // === Quiz: retroalimentación inmediata ===
+        let score = 0;
+        const feedbacks = {
+            q1: {
+                ok: 'Correcto. La mutabilidad del signo explica cómo el significado de "belleza" cambió según las transformaciones culturales de cada época. La arbitrariedad no explica el cambio temporal.',
+                no: 'Incorrecto. La respuesta correcta es "La mutabilidad del signo por cambio histórico-cultural". La arbitrariedad explica la relación motivada entre significante y significado, no su cambio en el tiempo.'
+            },
+            q2: {
+                ok: 'Correcto. El significante pasó de ser una pastilla blanca a mujeres reales y diversas, y el significado pasó de "jabón suave" a "belleza real e inclusión". Ambos planos mutaron.',
+                no: 'Incorrecto. Ambos elementos cambiaron: el significante (de pastilla a cuerpos diversos) y el significado (de higiene a autoestima). La mutabilidad afecta al sistema completo.'
+            },
+            q3: {
+                ok: 'Correcto. El ícono se define por la semejanza: los cuerpos reales de la campaña se parecen a los cuerpos reales de la audiencia, creando identificación inmediata.',
+                no: 'Incorrecto. La respuesta es "semejanza directa con la audiencia real". Los acuerdos convencionales definen al símbolo, y señalar ausencias define al índice.'
+            },
+            q4: {
+                ok: 'Correcto. La ausencia de modelos retocadas funciona como índice porque señala indirectamente una práctica dominante en la industria. El índice es una huella de lo que no está presente.',
+                no: 'Incorrecto. La ausencia de modelos retocadas es el índice: señala algo ausente (la práctica habitual de retocar). El logotipo es un símbolo y los colores son convencionales.'
+            },
+            q5: {
+                ok: 'Correcto. El símbolo se define por la convención cultural: una paloma no se parece al jabón ni lo señala, pero por acuerdo social, paloma significa pureza, suavidad y cuidado.',
+                no: 'Incorrecto. La respuesta correcta es la convención cultural. Aunque la paloma tiene forma de ave (icónico), su función significante en la marca es simbólica: nadie compra Dove porque el logo se parezca a un ave.'
+            }
+        };
+
+        document.querySelectorAll('[data-quiz]').forEach(qBlock => {
+            const qId = qBlock.id;
+            const correct = qBlock.dataset.correct;
+            const fbEl = document.getElementById('fb' + qId.replace('q', ''));
+            const opts = qBlock.querySelectorAll('.quiz-opt');
+
+            opts.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    if (qBlock.classList.contains('answered-correct') || qBlock.classList.contains('answered-wrong')) return;
+
+                    const val = opt.dataset.val;
+                    const isCorrect = val === correct;
+
+                    opts.forEach(o => o.classList.add('disabled'));
+                    opt.classList.add('selected');
+
+                    if (isCorrect) {
+                        opt.classList.add('correct');
+                        qBlock.classList.add('answered-correct');
+                        score++;
+                        fbEl.className = 'quiz-feedback quiz-feedback--ok show';
+                        fbEl.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>' + feedbacks[qId].ok + '</span>';
+                    } else {
+                        opt.classList.add('wrong');
+                        qBlock.classList.add('answered-wrong');
+                        opts.forEach(o => {
+                            if (o.dataset.val === correct) o.classList.add('correct');
+                        });
+                        fbEl.className = 'quiz-feedback quiz-feedback--no show';
+                        fbEl.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span>' + feedbacks[qId].no + '</span>';
+                    }
+
+                    document.getElementById('scoreVal').textContent = score;
+                });
+            });
+        });
+
+        // === Formulario: validación y envío mailto ===
+        const form = document.getElementById('refForm');
+        const fname = document.getElementById('fname');
+        const femail = document.getElementById('femail');
+        const freflex = document.getElementById('freflex');
+        const submitBtn = document.getElementById('submitBtn');
+        const formConfirm = document.getElementById('formConfirm');
+
+        function validateField(input, errId, condition) {
+            const errEl = document.getElementById(errId);
+            if (condition) {
+                input.classList.remove('invalid');
+                input.classList.add('valid');
+                errEl.classList.remove('show');
+                return true;
+            } else {
+                input.classList.remove('valid');
+                input.classList.add('invalid');
+                errEl.classList.add('show');
+                return false;
+            }
+        }
+
+        fname.addEventListener('blur', () => {
+            if (fname.value.trim()) validateField(fname, 'fname-err', true);
+        });
+        femail.addEventListener('blur', () => {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            validateField(femail, 'femail-err', emailRegex.test(femail.value.trim()));
+        });
+        freflex.addEventListener('blur', () => {
+            validateField(freflex, 'freflex-err', freflex.value.trim().length >= 30);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const v1 = validateField(fname, 'fname-err', fname.value.trim().length > 0);
+            const v2 = validateField(femail, 'femail-err', emailRegex.test(femail.value.trim()));
+            const v3 = validateField(freflex, 'freflex-err', freflex.value.trim().length >= 30);
+
+            if (!v1 || !v2 || !v3) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>Enviando...';
+
+            setTimeout(() => {
+                const name = fname.value.trim();
+                const email = femail.value.trim();
+                const reflex = freflex.value.trim();
+
+                const subject = encodeURIComponent('Reflexión Semiótica - ' + name);
+                const body = encodeURIComponent(
+                    'Nombre: ' + name + '\nCorreo: ' + email + '\n\nReflexión:\n' + reflex
+                );
+
+                window.location.href = 'mailto:c12139@utp.edu.pe?subject=' + subject + '&body=' + body;
+
+                submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Enviado';
+                submitBtn.classList.add('sent');
+
+                formConfirm.classList.add('show');
+            }, 1800);
+        });
+
+        // Animación de spin para botón de envío
+        const spinStyle = document.createElement('style');
+        spinStyle.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+        document.head.appendChild(spinStyle);
+
+        // === Gráfico de barras: animación al hacer scroll ===
+        let chartAnimated = false;
+        function animateChart() {
+            if (chartAnimated) return;
+            chartAnimated = true;
+
+            document.getElementById('chartCard').classList.add('chart-animated');
+            animateCounter('pctProd', 0, 18, 1200);
+            animateCounter('pctSimb', 0, 82, 1200);
+        }
+
+        function animateCounter(id, start, end, duration) {
+            const el = document.getElementById(id);
+            const startTime = performance.now();
+
+            function update(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(start + (end - start) * eased);
+                el.textContent = current + '%';
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // === Scroll reveal con IntersectionObserver ===
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+        // Observar específicamente la card del gráfico
+        const chartCardEl = document.getElementById('chartCard');
+        if (chartCardEl) {
+            const chartObs = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    animateChart();
+                    chartObs.unobserve(chartCardEl);
+                }
+            }, { threshold: 0.3 });
+            chartObs.observe(chartCardEl);
+        }
+
+        // === Botón imprimir ===
+        document.getElementById('printBtn').addEventListener('click', () => {
+            window.print();
+        });
+    </script>
+</body>
+</html>
