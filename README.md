@@ -1,7 +1,3 @@
-Aquí tienes una propuesta de `README.md` estructurada profesionalmente para el repositorio de este proyecto. Está diseñada para resaltar tanto el valor pedagógico como la calidad técnica de la implementación.
-
----
-
 # Semiótica de la Imagen — Caso 3: Dove y la Mutabilidad del Signo
 
 Este proyecto es una **Actividad de Transformación Comparativa e Interactiva** diseñada para el curso de **Semiótica de la Imagen (2026)**. El recurso utiliza el caso histórico de la marca Dove para enseñar conceptos complejos como la mutabilidad del signo, la denotación/connotación y la tipología de Charles Sanders Peirce.
